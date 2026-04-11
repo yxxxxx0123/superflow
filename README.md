@@ -38,30 +38,97 @@ Superflow 是一个 CLI 工具，为项目生成标准化的指令文件、Promp
         └── patterns.md                   # 有效模式
 ```
 
+## 前置要求
+
+- Python >= 3.9（命令行运行 `python --version` 查看）
+- VS Code + [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) 扩展
+
 ## 安装
+
+**第一步：克隆 Superflow 仓库**
+
+```bash
+git clone https://github.com/yxxxxx0123/superflow.git
+cd superflow
+```
+
+**第二步：安装到本地（以可编辑模式安装，方便后续更新）**
 
 ```bash
 pip install -e .
 ```
 
-需要 Python >= 3.9。
+安装完成后，`superflow` 命令即可在任意目录使用：
+
+```bash
+superflow --help
+```
+
+> 如果提示 `command not found`，说明 Python Scripts 目录不在 PATH 中。
+> Windows 用户可以尝试 `python -m superflow --help`，或将 Python 安装目录下的 `Scripts/` 加入系统 PATH。
 
 ## 快速开始
 
+### 第一步：初始化你的项目
+
+进入你**自己的项目**目录（不是 Superflow 仓库），执行初始化：
+
 ```bash
-# 1. 初始化工作流到你的项目
-cd your-project
+cd path/to/your-project
 superflow init
+```
 
-# 2. 扫描项目结构（离线，不调用 AI API）
+Superflow 会在你的项目中生成：
+- `.github/copilot-instructions.md` — Copilot 全局工作流指令
+- `.github/prompts/` — `/understand-project`、`/change-code`、`/record-lesson` 等 Prompt 文件
+- `.github/agents/` — 只读探索 Agent 和影响评估 Agent
+- `.superflow/` — 扫描报告、项目理解文档、经验库
+
+> 如果你的项目已有 `.github/copilot-instructions.md`，init 会提示你选择**追加**（推荐）或跳过，不会破坏已有内容。
+
+### 第二步：扫描项目结构
+
+```bash
 superflow scan
+```
 
-# 3. 在 VS Code Copilot Chat 中执行 /understand-project
-#    AI 会读取扫描报告，生成项目理解文档
+这一步会离线分析项目的目录结构、技术栈、入口文件、构建命令等，生成 `.superflow/scan-report.md`。
 
-# 4. 日常使用 /change-code 进行标准化代码修改
+### 第三步：让 AI 理解你的项目
 
-# 5. 完成任务后 /record-lesson 记录经验
+在 **VS Code Copilot Chat** 中输入：
+
+```
+/understand-project
+```
+
+Copilot 会读取扫描报告，深入分析关键文件，生成 `.superflow/project.md`（项目理解文档）。之后每次对话，Copilot 都会自动参考这份文档，无需重复解释项目背景。
+
+### 第四步：使用标准化工作流开发
+
+每次修改代码时，在 Copilot Chat 中输入：
+
+```
+/change-code
+```
+
+Copilot 会自动执行：**理解需求 → 查阅经验库 → 制定方案 → 评估影响 → 执行修改 → 验证结果**，避免直接"蒙头写代码"带来的隐患。
+
+### 第五步：记录经验（对话结束前）
+
+完成一次开发任务后，在 Copilot Chat 中输入：
+
+```
+/record-lesson
+```
+
+Copilot 会回顾本次对话，提取踩坑、有效模式、经验教训，写入 `.superflow/memory/` 下对应文件，下次开发时自动参考。
+
+也可以直接用 CLI 快速记录：
+
+```bash
+superflow lesson -t pitfall "xxx 问题的原因和解决方法"
+superflow lesson -t pattern "某个有效的实现模式"
 ```
 
 ## 命令参考
