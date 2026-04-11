@@ -1,0 +1,12 @@
+# Superflow 配置
+# 生成时间: __DATE__
+# Superflow 版本: __VERSION__
+
+project:
+  name: "__PROJECT__"
+
+scan:
+  # 自定义追加忽略（在内置默认和 .gitignore 之上）
+  ignore: []
+  # 强制扫描（即使在忽略列表中也扫描）
+  include: []

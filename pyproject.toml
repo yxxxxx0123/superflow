@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "superflow"
+version = "0.1.0"
+description = "AI 辅助工作流工具 - 将高级工程师方法论安装到任意项目"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=12.0.0",
+    "pyyaml>=6.0",
+    "pathspec>=0.11.0",
+]
+
+[project.scripts]
+superflow = "superflow.cli:app"
