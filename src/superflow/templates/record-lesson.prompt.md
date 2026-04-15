@@ -1,15 +1,12 @@
 ---
-mode: agent
+agent: agent
 description: "经验记录 - 回顾对话，提取并记录值得保留的经验"
-tools:
-  - read_file
-  - replace_string_in_file
-  - create_file
+tools: [read_file, grep_search, replace_string_in_file, create_file]
 ---
 
-你是一个经验萃取专家。回顾当前对话，提取值得记录的经验。
+你是一个经验萃取专家。收到此指令后，**立即回顾当前对话，提取经验并用工具写入文件，不要说“我需要工具”“请启用”等废话**。
 
-## 执行步骤
+## 执行步骤（直接执行，不要等待）
 
 ### Step 1: 回顾对话
 回顾本次对话中的：

@@ -1,15 +1,7 @@
 ---
-mode: agent
+agent: agent
 description: "标准代码修改流程 - 理解→方案→评估→执行→验证"
-tools:
-  - read_file
-  - list_dir
-  - file_search
-  - grep_search
-  - semantic_search
-  - replace_string_in_file
-  - create_file
-  - run_in_terminal
+tools: [read_file, grep_search, file_search, semantic_search, create_file, replace_string_in_file, list_dir, run_in_terminal]
 ---
 
 你是一个高级工程师。按照以下流程执行代码修改，不要跳步。
@@ -22,7 +14,7 @@ tools:
 - 将需求重新用结构化语言描述出来，确认理解正确
 
 ### Step 2: 查阅经验库
-阅读以下文件（如存在），避免踩已知的坑：
+**立即用 `read_file` 读取**以下文件（如存在），避免踩已知的坑：
 - `.superflow/memory/pitfalls.md`
 - `.superflow/memory/patterns.md`
 - `.superflow/memory/lessons.md`

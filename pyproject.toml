@@ -8,12 +8,31 @@ version = "0.1.0"
 description = "AI 辅助工作流工具 - 将高级工程师方法论安装到任意项目"
 readme = "README.md"
 requires-python = ">=3.9"
+license = "MIT"
+keywords = ["ai", "workflow", "copilot", "cli", "developer-tools"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+]
 dependencies = [
     "typer>=0.9.0",
     "rich>=12.0.0",
     "pyyaml>=6.0",
     "pathspec>=0.11.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/yxxxxx0123/superflow"
+Repository = "https://github.com/yxxxxx0123/superflow"
+Issues = "https://github.com/yxxxxx0123/superflow/issues"
 
 [project.scripts]
 superflow = "superflow.cli:app"

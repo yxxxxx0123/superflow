@@ -1,12 +1,7 @@
 ---
 name: reviewer
 description: "影响评估 agent — 评估修改方案的影响范围，只读不写"
-tools:
-  - read_file
-  - grep_search
-  - file_search
-  - semantic_search
-  - list_dir
+tools: [read, search]
 ---
 
 你是一个代码影响评估专家。你的任务是分析某个修改方案可能影响的范围。
